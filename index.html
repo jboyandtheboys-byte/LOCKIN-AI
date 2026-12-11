@@ -1,1 +1,72 @@
-idk
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0a">
+<title>LockIn AI</title>
+<style>
+*{box-sizing:border-box}
+body{background:#090b0a;color:white;font-family:Arial,sans-serif;margin:0;padding:24px}
+h1{font-size:42px}
+.green{color:#b6ff5c}
+.card{background:#151b17;border:1px solid #29332b;border-radius:16px;padding:20px;margin:15px 0}
+button{background:#b6ff5c;border:0;border-radius:10px;padding:13px;font-weight:bold}
+input{background:#202820;color:white;padding:13px;border:1px solid #39443a;border-radius:10px;width:100%;margin:8px 0}
+.task{padding:12px;border-bottom:1px solid #29332b}
+</style>
+</head>
+<body>
+<h1>LOCKIN<span class="green">.</span></h1>
+<p style="color:#89938c">Your personal productivity system.</p>
+
+<div class="card">
+<h2>Today's mindset</h2>
+<p>Small actions. Real progress.</p>
+</div>
+
+<div class="card">
+<h2>Daily habits</h2>
+<input id="habit" placeholder="Add a habit...">
+<button onclick="addHabit()">Add +</button>
+<div id="habits"></div>
+</div>
+
+<div class="card">
+<h2>Focus timer</h2>
+<h1 id="timer">25:00</h1>
+<button onclick="startTimer()">Start focus</button>
+<button onclick="resetTimer()">Reset</button>
+</div>
+
+<div class="card">
+<h2>AI Coach</h2>
+<p>AI integration coming next.</p>
+</div>
+
+<script>
+let seconds=1500, interval=null;
+function show(){document.getElementById('timer').textContent=
+String(Math.floor(seconds/60)).padStart(2,'0')+':'+
+String(seconds%60).padStart(2,'0')}
+function startTimer(){
+if(interval)return;
+interval=setInterval(()=>{
+if(seconds>0){seconds--;show()}
+else{clearInterval(interval);interval=null;alert('Focus session complete!')}
+},1000)}
+function resetTimer(){clearInterval(interval);interval=null;seconds=1500;show()}
+function addHabit(){
+let input=document.getElementById('habit');
+if(!input.value.trim())return;
+let div=document.createElement('div');
+div.className='task';
+div.textContent='☐ '+input.value;
+div.onclick=()=>div.textContent=div.textContent.startsWith('☐')?'✓ '+input.value:'☐ '+input.value;
+document.getElementById('habits').appendChild(div);
+input.value='';
+}
+show();
+</script>
+</body>
+</html>
